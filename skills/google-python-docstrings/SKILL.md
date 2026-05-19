@@ -54,11 +54,11 @@ Do not use this skill when you are:
 
 1. **Format basics**: Use triple quotes (`"""`), start with a one-line summary (≤80 chars), and add a blank line before details in multi-line docstrings.
 2. **Section structure**: Use unindented section headers ending with `:` (e.g., `Args:`, `Returns:`, `Raises:`, `Example:`), followed by indented (2 or 4 spaces) content.
-3. **Field style**: In `Args:` / `Returns:` / `Raises:`, use concise `name: Description` entries.
+3. **Field style**: In `Args:` / `Returns:` / `Raises:`, use concise `name (type): Description` entries.
 4. **Always include `Example:`** for every public function or method to show practical usage.
-5. **Type hints rule**: Omit types in docstrings when the signature is already type-annotated; add type detail only when it improves clarity.
-6. **Generators**: Use `Yields:` instead of `Returns:`.
-7. **Classes**: Document public attributes in an `Attributes:` section (same formatting as `Args:`).
+5. **Generators**: Use `Yields:` instead of `Returns:`.
+6. **Classes**: Document public attributes in an `Attributes:` section (same formatting as `Args:`).
+7. **Inline identifier formatting**: Use double-backtick inline code style for values, arguments/parameters, and symbol names (functions, methods, classes, properties), for example ``load_data()``, ``random_state``, or ``"value"``.
 
 ## Workflow
 
@@ -88,7 +88,7 @@ Do not use this skill when you are:
 ## Common mistakes
 
 - Writing long narrative paragraphs that restate obvious code behavior.
-- Repeating type information already present in type annotations.
+ - Omitting type information in `Args:`/`Returns:` entries.
 - Using vague sections like `Raises: Various exceptions may occur.`
 - Skipping `Example:` for public APIs.
 - Providing huge setup-heavy examples instead of short, focused usage.
@@ -101,7 +101,7 @@ Do not use this skill when you are:
 - Show expected output when it helps clarify behavior.
 - Keep style consistent within a file (summary tone, indentation, section order).
 
-## Reference Documentation
+## Reference Files
 
 Detailed information available in `references/`:
 
