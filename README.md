@@ -39,6 +39,16 @@ Copy-Item -Recurse skills\skills\* "$env:USERPROFILE\.claude\skills\"
 
 Restart Claude Code — all skills will be available immediately.
 
+### Quick install (npx)
+
+You can install the skills quickly using `npx`:
+
+```bash
+npx skills add martanto/skills
+```
+
+This command installs the `martanto/skills` package and adds the contained skills to your local skills directory.
+
 ### Install a single skill
 
 ```bash
