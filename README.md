@@ -21,7 +21,17 @@ Current skills:
 
 ## Installing
 
-### Quick install (all skills)
+### Using `npx` (recommended)
+
+You can install the skills quickly using `npx`:
+
+```bash
+npx skills add martanto/skills
+```
+
+### Direct clone and copy (manual)
+
+This command installs the `martanto/skills` package and adds the contained skills to your local skills directory.
 
 Clone the repo and copy the skills into your Claude Code user skills directory:
 
@@ -38,16 +48,6 @@ Copy-Item -Recurse skills\skills\* "$env:USERPROFILE\.claude\skills\"
 ```
 
 Restart Claude Code — all skills will be available immediately.
-
-### Quick install (npx)
-
-You can install the skills quickly using `npx`:
-
-```bash
-npx skills add martanto/skills
-```
-
-This command installs the `martanto/skills` package and adds the contained skills to your local skills directory.
 
 ### Install a single skill
 
