@@ -1,0 +1,1 @@
+{"name": "large-timeseries-echarts", "description": "Use when plotting large time series in React with ECharts, such as seismic waveforms with 100k+ samples, live streams or record sections: worker downsampling, binary FastAPI data."}
