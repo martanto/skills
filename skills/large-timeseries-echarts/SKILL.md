@@ -1,6 +1,8 @@
 ---
 name: "large-timeseries-echarts"
 description: "Use when plotting large time series in React with ECharts, such as seismic waveforms with 100k+ samples, live streams or record sections: worker downsampling, binary FastAPI data."
+metadata:
+  skill-author: Martanto
 ---
 
 # Large time series with ECharts
@@ -68,7 +70,8 @@ Cross-origin (no Vite proxy): add both headers to CORS `expose_headers`.
 import * as Comlink from "comlink";
 
 let data = new Float32Array(0);
-let t0 = 0, fs = 100;
+let t0 = 0,
+  fs = 100;
 
 const api = {
   async load(url: string) {
@@ -86,14 +89,17 @@ const api = {
     let k = 0;
     for (let i = s; i < e; i += step) {
       const end = Math.min(e, Math.floor(i + step));
-      let lo = Math.floor(i), hi = lo;
+      let lo = Math.floor(i),
+        hi = lo;
       for (let j = lo; j < end; j++) {
         if (data[j] < data[lo]) lo = j;
         if (data[j] > data[hi]) hi = j;
       }
       const [a, b] = lo < hi ? [lo, hi] : [hi, lo];
-      out[k++] = t0 + a / fs; out[k++] = data[a];
-      out[k++] = t0 + b / fs; out[k++] = data[b];
+      out[k++] = t0 + a / fs;
+      out[k++] = data[a];
+      out[k++] = t0 + b / fs;
+      out[k++] = data[b];
     }
     const res = out.slice(0, k);
     return Comlink.transfer(res, [res.buffer]);
@@ -133,16 +139,33 @@ chart.setOption({
   animation: false,
   xAxis: { type: "time" },
   yAxis: { type: "value", scale: true },
-  dataZoom: [{ type: "inside", filterMode: "none" },
-             { type: "slider", filterMode: "none" }],
-  series: [{ type: "line", showSymbol: false, lineStyle: { width: 1 },
-             data: toPairs(await api.window(meta.start, meta.end, chart.getWidth() * 2)) }],
+  dataZoom: [
+    { type: "inside", filterMode: "none" },
+    { type: "slider", filterMode: "none" },
+  ],
+  series: [
+    {
+      type: "line",
+      showSymbol: false,
+      lineStyle: { width: 1 },
+      data: toPairs(
+        await api.window(meta.start, meta.end, chart.getWidth() * 2),
+      ),
+    },
+  ],
 });
-chart.on("dataZoom", debounce(async () => {
-  const dz = (chart.getOption().dataZoom as any[])[0];
-  const pts = await api.window(dz.startValue / 1000, dz.endValue / 1000, chart.getWidth() * 2);
-  chart.setOption({ series: [{ data: toPairs(pts) }] });
-}, 50));
+chart.on(
+  "dataZoom",
+  debounce(async () => {
+    const dz = (chart.getOption().dataZoom as any[])[0];
+    const pts = await api.window(
+      dz.startValue / 1000,
+      dz.endValue / 1000,
+      chart.getWidth() * 2,
+    );
+    chart.setOption({ series: [{ data: toPairs(pts) }] });
+  }, 50),
+);
 ```
 
 ## Live streams
@@ -150,11 +173,15 @@ chart.on("dataZoom", debounce(async () => {
 TanStack Query is not used for streams. FastAPI pushes samples over a WebSocket → `lib/realtime/socket.ts` (reconnect with backoff) → worker ring buffer → `window()` on each `requestAnimationFrame`.
 
 ```ts
-const cap = fs * 60 * 10;          // 10 min
+const cap = fs * 60 * 10; // 10 min
 const ring = new Float32Array(cap);
-let head = 0, filled = 0;
+let head = 0,
+  filled = 0;
 function push(samples: Float32Array) {
-  for (let i = 0; i < samples.length; i++) { ring[head] = samples[i]; head = (head + 1) % cap; }
+  for (let i = 0; i < samples.length; i++) {
+    ring[head] = samples[i];
+    head = (head + 1) % cap;
+  }
   filled = Math.min(cap, filled + samples.length);
 }
 ```

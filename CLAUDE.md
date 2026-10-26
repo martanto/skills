@@ -68,3 +68,8 @@ Manual steps (if not using the skill creator):
 
 - **`google-python-docstrings`** — Writes and standardizes Python docstrings in Google style. References `references/rules.md` for validation.
 - **`obspy`** — Write, debug, and explain Python code using the ObsPy seismology framework. References `references/trace.md`, `references/stream.md`, `references/processing.md`, and `references/io.md`.
+- **`fastapi-architecture`** — Core layered FastAPI backend skill (always applied layers; lists opt-in modules). References `references/structure-and-layers.md`, `references/api-conventions.md`, `references/configuration-and-logging.md`, and `references/database-cli-and-testing.md`.
+- **`fastapi-error-handling`** — Error model, HTTP mapping, JSON error contracts, request IDs. References `references/error-model.md` and `references/api-error-contracts.md`.
+- **`fastapi-jobs-outbox`** *(opt-in module)* — arq workers, outbox, dispatcher, schedules. References `references/outbox-and-dispatch.md`, `references/worker-and-failure-policy.md`, and `references/scheduling.md`.
+- **`fastapi-tus-uploads`** *(opt-in module)* — Resumable TUS uploads. References `references/tus-lifecycle-and-hooks.md` and `references/proxy-and-cors.md`.
+- **`fastapi-cashews-caching`** *(opt-in module)* — cashews route caching. References `references/route-decorator.md` and `references/store-and-testing.md`.
